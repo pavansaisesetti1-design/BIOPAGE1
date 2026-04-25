@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+  <title>Engineering Student Biodata | Portfolio</title>
+  <!-- Bootstrap 5 CSS + Icons + Google Fonts -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Google Fonts: Poppins for modern look -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f8fafc;
+      font-family: 'Inter', sans-serif;
+      color: #0f172a;
+      padding: 2rem 1rem;
+      min-height: 100vh;
+    }
+
+    /* Main container */
+    .biodata-card {
+      max-width: 1100px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 24px;
+      box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(0,0,0,0.02);
+      overflow: hidden;
+    }
+
+    /* Header */
+    .profile-header {
+      background: linear-gradient(135deg, #4f46e5, #2563eb);
+      color: #ffffff;
+      padding: 3rem 2rem;
+      position: relative;
+    }
+    
+    .profile-header::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 40px;
+      background: linear-gradient(to top, rgba(255,255,255,0.1), transparent);
+    }
+
+    /* Avatar */
+    .avatar-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: auto;
+      border: 4px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+      position: relative;
+      z-index: 2;
+    }
+
+    .avatar-circle i {
+      font-size: 4rem;
+      color: #4f46e5;
+    }
+
+    /* Section title */
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 1.25rem;
+      position: relative;
+      padding-left: 1rem;
+      border: none;
+    }
+    
+    .section-title::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 10%; bottom: 10%;
+      width: 4px;
+      background: #3b82f6;
+      border-radius: 4px;
+    }
+
+    /* Text styling */
+    p {
+      line-height: 1.7;
+      color: #475569;
+    }
+
+    /* Info labels */
+    .info-label {
+      font-weight: 600;
+      color: #334155;
+      width: 130px;
+    }
+
+    .info-value {
+      color: #475569;
+      font-weight: 500;
+    }
+
+    /* Glass Box -> now a clean card */
+    .glass-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.02);
+    }
+
+    /* Skills */
+    .skill-badge {
+      background: #ffffff;
+      color: #3b82f6;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid #bfdbfe;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+      transition: all 0.2s ease;
+    }
+
+    .skill-badge:hover {
+      background: #3b82f6;
+      color: white;
+      border-color: #3b82f6;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+    }
+
+    /* Project blocks */
+    .project-item {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #3b82f6;
+      padding: 1.25rem;
+      border-radius: 12px;
+      margin-bottom: 1rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+      transition: all 0.3s ease;
+    }
+
+    .project-item:hover {
+      transform: translateY(-3px) translateX(2px);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+      border-color: #cbd5e1;
+      border-left-color: #4f46e5;
+    }
+
+    /* Social icons */
+    .social-icon {
+      background: #ffffff;
+      width: 46px;
+      height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      color: #475569;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+    }
+
+    .social-icon:hover {
+      background: #4f46e5;
+      color: white;
+      transform: translateY(-3px) rotate(5deg);
+      border-color: #4f46e5;
+      box-shadow: 0 8px 15px rgba(79, 70, 229, 0.3);
+    }
+
+    /* Footer */
+    .footer-note {
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+      color: #64748b;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .profile-header {
+        text-align: center;
+      }
+
+      .info-label {
+        width: 100%;
+        margin-bottom: 0.3rem;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="biodata-card">
+  <!-- HEADER with name & branch -->
+  <div class="profile-header">
+    <div class="row align-items-center">
+      <div class="col-md-3 text-center text-md-start">
+        <div class="avatar-circle">
+          <i class="bi bi-person-workspace"></i>
+        </div>
+      </div>
+      <div class="col-md-9 text-center text-md-start">
+        <h1 class="display-5 fw-bold mb-1">Sesetti Pavan Sai</h1>
+        <p class="lead mb-2 text-white">⚡ Electronics & Communication Engineering | Class of 2026</p>
+        <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-md-start mt-2">
+          <span><i class="bi bi-envelope-fill me-1"></i> pavansaisesetti1@gmail.com</span>
+          <span><i class="bi bi-telephone-fill me-1"></i> +91 ----- -----</span>
+          <span><i class="bi bi-geo-alt-fill me-1"></i> Vizianagaram, Andhra Pradesh</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN BODY -->
+  <div class="p-4 p-md-5">
+    <!-- two column layout: left personal & right skills/extra -->
+    <div class="row g-4">
+      <!-- LEFT COLUMN : About, Education, Contact -->
+      <div class="col-lg-7">
+        <!-- Career Objective / Short Bio -->
+        <div class="mb-4">
+          <div class="section-title">📄 Career Objective</div>
+          <p class="text-muted" style="line-height: 1.5;">Aspiring electronics and communication engineer passionate about AI and embedded systems. Seeking opportunities to apply circuit design and analytical skills in a dynamic engineering environment. Strong foundation in IoT and automation with proven academic excellence.</p>
+        </div>
+
+        <!-- Education Details -->
+        <div class="mb-4">
+          <div class="section-title">🎓 Education</div>
+          <div class="mb-3">
+            <div class="d-flex flex-wrap justify-content-between align-items-baseline">
+              <h5 class="fw-bold mb-0">B.Tech in Electronics & Communication Engineering</h5>
+              <span class="badge bg-secondary bg-opacity-25 text-dark px-3 py-1 rounded-pill">2024 – 2028</span>
+            </div>
+            <p class="mb-1">LENDI Institute Of Engineering & Technology, Jonnada</p>
+            <p class="text-muted small">CGPA: 8.75 / 10 (up to 4th semester) | Relevant coursework: C,Python,HTML,CSS</p>
+          </div>
+          <div>
+            <div class="d-flex flex-wrap justify-content-between align-items-baseline">
+              <h5 class="fw-bold mb-0">Higher Secondary (XII) – PCM</h5>
+              <span class="badge bg-secondary bg-opacity-25 text-dark px-3 py-1 rounded-pill">2022</span>
+            </div>
+            <p>Narayanaj.r. College | Percentage: 82.2%</p>
+          </div>
+        </div>
+
+        <!-- Personal Details using flex layout -->
+        <div class="mb-4">
+          <div class="section-title">🧑‍🎓 Personal Bio</div>
+          <div class="glass-box p-3 rounded-3">
+            <div class="mb-2 info-row d-flex flex-wrap">
+              <span class="info-label">Date of Birth :</span>
+              <span class="info-value">08 january 2007</span>
+            </div>
+            <div class="mb-2 info-row d-flex flex-wrap">
+              <span class="info-label">Languages :</span>
+              <span class="info-value">English, Hindi, Telugu(native)</span>
+            </div>
+            <div class="mb-2 info-row d-flex flex-wrap">
+              <span class="info-label">Hobbies :</span>
+              <span class="info-value">Playing Logic Games, Cooking , Listening Music</span>
+            </div>
+            <div class="info-row d-flex flex-wrap">
+              <span class="info-label">Strengths :</span>
+              <span class="info-value">Problem solving, teamwork, quick learner, attention to detail</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Projects Section (engineering focus) -->
+        <div class="mb-4">
+          <div class="section-title">🛠️ Academic Projects</div>
+          <div class="project-item">
+            <h6 class="fw-bold mb-1">🔹 Smart Waste Dustbin</h6>
+            <p class="small text-muted mb-1">An IoT-based smart dustbin that uses ultrasonic sensors to detect garbage levels and automatically opens the lid when someone approaches, optimizing waste management.</p>
+          </div>
+          <div class="project-item">
+            <h6 class="fw-bold mb-1">🔹 Room Finder</h6>
+            <p class="small text-muted mb-1">A responsive web platform designed to help students and professionals easily find rental rooms and accommodations based on their preferences.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN : Skills, Internship, Achievements, Social -->
+      <div class="col-lg-5">
+        <!-- Technical Skills -->
+        <div class="mb-4">
+          <div class="section-title">⚙️ Technical Skills</div>
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            <span class="skill-badge">C Programming</span>
+            <span class="skill-badge">Python</span>
+            <span class="skill-badge">MATLAB</span>
+            <span class="skill-badge">HTML/CSS (basic)</span>
+                  </div>
+          <div class="mt-2">
+            <div class="fw-semibold">Tools & Platforms</div>
+            <p class="small text-muted">Git, VS Code, LTspice, Proteus, Google Colab</p>
+          </div>
+        </div>
+
+        <!-- Achievements & Certifications -->
+        <div class="mb-4">
+          <div class="section-title">🏅 Achievements</div>
+          <ul class="list-unstyled">
+            <li class="mb-2"><i class="bi bi-robot me-2"></i> <strong>IoT & Automation:</strong> Successfully developed an automated Smart Waste Dustbin using ultrasonic sensors for optimized waste management.</li>
+            <li class="mb-2"><i class="bi bi-window-desktop me-2"></i> <strong>Web Development:</strong> Designed and built "Room Finder", a responsive web application focusing on clean UI/UX and intuitive navigation.</li>
+            <li class="mb-2"><i class="bi bi-code-slash me-2"></i> <strong>Programming:</strong> Proficient in problem-solving and algorithmic logic using C Programming and Python.</li>
+            <li class="mb-2"><i class="bi bi-bar-chart-fill me-2"></i> <strong>Technical Analysis:</strong> Experience with data analysis and mathematical modeling using MATLAB.</li>
+            <li><i class="bi bi-file-earmark-text-fill me-2"></i> <strong>Documentation:</strong> Strong academic project documentation skills, including system design, data flow, and functional reporting.</li>
+          </ul>
+        </div>
+
+        <!-- Internship & Training -->
+        <div class="mb-4">
+          <div class="section-title">💼 Internship & Training</div>
+          <div class="glass-box p-3 rounded-3">
+            <ul class="list-unstyled mb-0">
+              <li class="mb-3"><i class="bi bi-mortarboard-fill text-primary me-2"></i> <strong>British Council English Course</strong> – Cambridge University</li>
+              <li><i class="bi bi-cpu-fill text-primary me-2"></i> <strong>Prompt Engineering</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Social Profiles / Links -->
+        <div class="mb-3">
+          <div class="section-title">🌐 Connect with me</div>
+          <div class="d-flex gap-3">
+            <a href="#" class="social-icon" target="_blank"><i class="bi bi-linkedin"></i></a>
+            <a href="#" class="social-icon" target="_blank"><i class="bi bi-github"></i></a>
+            <a href="#" class="social-icon" target="_blank"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="social-icon" target="_blank"><i class="bi bi-envelope"></i></a>
+          </div>
+          <hr class="my-3">
+          <div class="d-flex align-items-center gap-2 text-muted small">
+            <i class="bi bi-file-earmark-person"></i>
+            <span>Available for internships / final year projects | Download resume on request</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Footer -->
+  <div class="footer-note text-center py-3 px-2">
+    <p class="mb-0 small text-secondary"><i class="bi bi-briefcase-fill me-1"></i> Engineering Student Biodata | Updated: April 2026 | <i class="bi bi-heart-fill text-danger" style="font-size: 0.7rem;"></i> Ready for industry opportunities</p>
+  </div>
+</div>
+
+<!-- Bootstrap JS Bundle (optional for toggles etc, not strictly needed but good practice) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
